@@ -1,0 +1,6 @@
+# better-subagent bundle layer: one Host row owning the tiers, the per-agent
+# tool takeover, and the settings namespace the client card edits.
+- insert:
+    - id: better-subagent
+      name: better-subagent
+      config: {}

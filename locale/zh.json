@@ -1,0 +1,8 @@
+﻿{
+  "meta": {
+    "title": "更好的子代理",
+    "description": "为 cheap / flash / pro / max 四个档位各绑定一个模型，子代理按档位委派，而不是让模型自己填 provider 和 model。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
+

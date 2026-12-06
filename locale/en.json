@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Better subagent",
+    "description": "Bind one model to each agent tier (cheap, flash, pro, max); subagents are delegated by tier instead of by provider and model.",
+    "detail": "docs/DETAIL.md"
+  }
+}

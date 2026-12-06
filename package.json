@@ -1,0 +1,49 @@
+{
+  "name": "better-subagent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tier-based subagent delegation: bind one model to each tier and let the agent choose by task difficulty.",
+  "author": "xiaLingLuo",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "subagent",
+    "model-tiers",
+    "agent-delegation"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "README.md",
+    "README_en.md",
+    "icon.svg",
+    "tools",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  }
+}
+
