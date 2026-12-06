@@ -2,6 +2,10 @@
 
 [English](README_en.md) | 中文
 
+## 为了简单的安装，只需要将以下提示词直接发给你大肥鱼即可：
+
+`查看这个仓库 https://github.com/xiaLingLuo/dsh-better-sub-agent ，然后将这个插件安装到本机Deepseek Harness，这是一个 Goal ，持续工作，直到安装完成再通知我。并在通知中以通俗易懂的语言告知我插件的使用方法。`
+
 一个 DeepSeek Harness 插件：把官方的 `subagent` 与 `subagent_fork` 工具替换为**按档位委派**的版本。
 用户为四个具名档位各绑定一个具体模型，代理只选择档位，不接触 provider 与 model id。
 
