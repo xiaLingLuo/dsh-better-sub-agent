@@ -2,7 +2,7 @@
 
 English | [中文](README.md)
 
-## For a simple installation, just send the following prompts directly to your deepseek harness model:
+### For a simple installation, just send the following prompts directly to your deepseek harness model:
 
 `Check out this repository https://github.com/xiaLingLuo/dsh-better-sub-agent, and then install this plugin onto the local Deepseek Harness. This is a Goal that should keep working until the installation is complete, and then notify me. Also, inform me of the plugin's usage in plain and easy-to-understand language in the notification.`
 
