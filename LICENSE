@@ -1,21 +1,402 @@
-MIT License
+MIT-NC-X-1.0
+Version 1.0
+SPDX-License-Identifier: LicenseRef-MIT-NC-X-1.0
+X license text by xiaLingLuo
 
-Copyright (c) 2026 xiaLingLuo
+0. STRICT EXCLUSION — READ BEFORE USE
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+No grant to Anthropic, its successors or other Excluded Parties. No use
+by, for or through Claude or any Excluded System, however many
+generations removed. This includes local use, inference, agents and
+intermediaries, even with training and retention disabled. Submission to
+an excluded destination ends the affected grant immediately. Deliberate
+evasion and intentional concealment each bar automatic reinstatement.
+Section 11 requires checks for specific risks. Incident response duties
+in sections 12–14 survive termination. Ordinary notice errors follow the
+Base Rules.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Work, parties and acceptance
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Each "Licensor" offers only rights it controls. The "Work" is the
+project, code, text, documentation, data, designs, media or other
+material that the Licensor designates under this License. A project-wide
+designation covers the Licensor's material in that project except
+identified exclusions. "Covered Material" includes the Work and every
+part, copy, adaptation or extract at any generation to the extent the use
+in question requires a Licensor's permission. The Base Rules determine
+the scope of reciprocal licensing, including any whole-work or file-level
+conditions.
+
+"You" means the person or entity exercising rights under this License. An
+"Eligible Recipient" is a person or entity outside section 3 with no
+continuing bar for that Work under sections 15 or 16. By exercising a
+right offered here You accept this License, subject to any further
+acceptance requirements of the Base Rules. Possession alone does not
+establish assent. An Excluded Party cannot accept this offer, directly or
+through another person.
+
+2. One grant and order of application
+
+Each Licensor grants each Eligible Recipient the rights in Schedule A on
+its stated terms, subject to sections 1–19. The "Base Rules" are the
+ordinary terms specified by Schedule A, including any reference
+provisions it incorporates. Commercial use remains available as the Base
+Rules allow. Independent components and third-party rights keep their own
+terms.
+
+Mandatory law controls. Sections 1–19 govern conflicts with Schedule A.
+Schedule A governs conflicts with any incorporated reference text. In
+sections 0–19 unqualified section numbers refer to these X provisions. In
+Schedule A they refer to the reference document, unless marked as X. The
+grant, conditions, notices and exclusions form one license. No part
+offers the Work separately under a standard license. Only the X terms and
+Schedule A determine how reference provisions apply to the Work.
+
+3. Excluded Parties
+
+An "Excluded Party" is any of the following within the scope stated.
+
+(a) Both "Anthropic, PBC" and "Anthropic Ireland, Limited", including
+under any other names, and every entity directly or indirectly
+controlling, controlled by or under common control with either of them.
+Control includes at least half the voting power or the actual power to
+direct relevant management or operations through ownership, agreement,
+voting arrangements or other means.
+
+(b) Every successor, assignee, acquirer, spin-off or other recipient of a
+business, team, model, intellectual property portfolio or operational
+assets of a party in (a) or (b), to the extent of the inherited business,
+assets or activity and their continuation. Apply the control test in (a)
+at each step to that business. This rule follows further transfers
+without a limit on generations, even after common control ends.
+
+(c) Any person or organization to the extent acting directly or
+indirectly for, at the direction of, or as a conduit for any party in
+this section or for the operation, procurement or improvement of an
+Excluded System. This includes officers, employees, contractors at every
+tier, data brokers, resellers and proxies in that capacity. Status based
+on an activity applies to that activity and corresponding access. A
+separate personal activity does not become excluded solely because of a
+person's job.
+
+4. Excluded Systems
+
+Every version of Claude, Claude Code, and each model, product, service,
+agent, crawler, browser, application, pipeline or automated component
+developed, provided, operated or controlled by a party in section 3(a) or
+through the inherited activity in section 3(b) is an Excluded System.
+This includes internal, research, preview, discontinued and successor
+systems. It includes ClaudeBot, Claude-User, Claude-SearchBot and
+Claude-Agent. Names, endpoints and user-agent strings are illustrative.
+
+5. Derivation at every generation
+
+Every successor, fork, adaptation or technical descendant of ANY Excluded
+System is itself an Excluded System. Reapply this rule to each result,
+including combinations with independent systems, without limit on depth,
+number of intermediaries, elapsed time, proportion inherited, geography,
+ownership, branding, format, hosting, connectivity or public
+availability.
+
+Technical descent includes transfer of weights, checkpoints, layers or
+adapters, fine-tuning, LoRA or QLoRA adaptation, merging, compression,
+quantization, pruning, conversion, reconstruction and distillation. It
+also includes using an Excluded System or its outputs as a teacher,
+training corpus, synthetic examples, labels, preferences, rewards or
+other supervision to impart its capabilities or reproduce its behavior,
+including through successive datasets, students and reward models. A
+technical link may be established by provenance, training or deployment
+evidence. Similar behavior, independent implementation of a compatible
+interface or a shared public standard alone does not establish descent.
+
+A system containing an excluded component remains covered by this rule as
+a combination. A separate router, wrapper, integration or multi-model
+service is excluded to the extent it incorporates, invokes, exposes or
+routes to an Excluded System. Merely offering separate, isolated routes
+does not merge the underlying models. A genuinely isolated route to an
+independent system may be used subject to section 11. Removing an
+endpoint does not cure inherited technical descent.
+
+6. Rights withheld
+
+No copyright, patent, database or other right, waiver, consent, covenant
+or immunity under this License extends to an Excluded Party or to use by,
+for, with or through an Excluded Party or Excluded System. No purported
+grant to that extent takes effect. This limit applies from the outset to
+every contributor grant, downstream offer and patent extension. The
+Licensor reserves all rights it controls against those uses.
+
+7. Prohibited use and supply
+
+You must never use Covered Material by means of, for, with or through an
+Excluded Party or Excluded System. You must never submit, provide, sell
+or license it to them, or direct, enable or permit their access or use.
+These prohibitions apply to all or part of the material and to both
+direct and indirect acts. This covers access, viewing, execution,
+modification, copying, distribution, storage, caching, backup, crawling,
+search, indexing, retrieval, embedding, inference, translation, code
+review, training, evaluation, benchmarking, distillation, synthetic
+generation and every other purpose.
+
+This applies to human and automated work, local and hosted deployments,
+free and paid accounts, private sessions, cloud providers, plugins, IDEs,
+subagents, fallback routing and background analysis. The prohibition
+applies even if training, logging and retention are disabled, the channel
+is encrypted or processing is transient. Unrelated work stays outside
+this condition.
+
+8. No evasion
+
+You may not accomplish indirectly any restricted act, including by
+splitting requests, relaying data, encoding, translation, compilation,
+screenshots, pseudocode, syntax trees, vectors, summaries,
+reconstruction, intermediate models or changes to identity, packaging or
+ownership. You must not use rights here to prepare or arrange a
+substitute for delivery to an excluded destination, even if the final
+output by itself needs no copyright permission. Independent ideas, facts
+and outputs are subject to section 18. This covenant governs Your
+handling of the Work and deliberate circumvention through that handling.
+
+9. Public access and mining
+
+To the extent available under applicable law each Licensor expressly
+reserves all text and data mining, extraction and reproduction rights
+against excluded parties, systems and uses, including under Article 4(3)
+of Directive (EU) 2019/790 as implemented. Preserve any accompanying
+targeted rights reservation when redistributing the material in a medium
+that supports it. The Licensor may publish further machine-readable
+signals.
+
+Ordinary untargeted publication or mirroring does not by itself
+constitute prohibited supply merely because an excluded user might visit.
+It grants no permission here to that user. No one must identify anonymous
+readers. Targeted delivery, processing through excluded tools and
+granting a host rights You lack remain prohibited. Check any separate
+platform grant before relying on this License to publish. If required
+platform terms exceed Your rights, obtain independent authority or use
+another channel.
+
+10. Downstream continuity
+
+On distribution or conveyance of Covered Material, pass on the complete
+License, its scope and required notices in the forms the Base Rules
+require. Where those rules allow a link, use a stable link to this exact
+complete X edition. Where they dispense with all license notices for a
+form of distribution, that exemption applies to ordinary distribution in
+that form. It never authorizes an excluded use. Section 11 governs a
+directed transfer or processing arrangement presenting specific risk.
+
+Each permitted sublicense, transfer, secondary offer, exception, patent
+extension and further distribution must preserve sections 1–19 and the
+applicable Schedule for Covered Material, including verification,
+evidence, reporting, containment and termination duties at every tier.
+For a directed transfer or processing arrangement presenting a specific
+section 11 risk, give the recipient these terms and secure equivalent
+binding duties before access, including for onward processing. Any
+attempt to grant broader rights under this License is ineffective to that
+extent. Automatic grants and required offers of source or materials reach
+only Eligible Recipients. Comply with all remaining source duties.
+
+These conditions are integral limits of this independent grant. They
+cannot be removed as additional terms, waived by a downstream distributor
+or displaced by a compatible, secondary, later or alternative license.
+Other terms may cover separate material as the Base Rules permit. Where
+simultaneous compliance is impossible this License supplies no permission
+for that combination or distribution. It confers no power to change
+another person's license or require another licensor to change it.
+
+11. Checks before and during processing
+
+Before using an AI service or automated model route for Covered Material,
+check whether excluded processing is possible. A specific risk includes
+an unknown or changing backend, a shared route with an excluded option,
+an unverified fallback or a credible indication of excluded involvement
+in a transfer, change of control or existing arrangement. Ordinary use
+without a specific risk, including verified isolated processing by an
+independent system, requires no special audit, identity check or log.
+
+Where a specific risk exists, first establish recipients, model lineage,
+providers, subprocessors, enabled features and actual permitted routes
+using reliable documentation, settings, commitments or other verifiable
+evidence. Disable excluded paths. If You cannot reasonably verify
+separation, do not proceed. Check again on material changes to control,
+models, providers, routing or settings and on credible new information.
+Suspend affected processing until resolved. A successful check never
+authorizes actual excluded processing.
+
+12. Records and incident trigger
+
+For arrangements presenting a specific risk under section 11, retain the
+minimum lawful record sufficient to trace the version or digest, origin,
+date, destination, backend, verification, authorized onward routes and
+disposition. Keep it only as long as needed to verify an active
+arrangement or resolve an incident. Use non-personal identifiers where
+feasible. Erase or anonymize records when no longer necessary, subject to
+lawful preservation duties.
+
+An Incident starts when You know or have reasonable grounds to suspect a
+diversion, prohibited use, evasion or loss of eligibility involving Your
+handling of Covered Material, including an event in section 16. A
+credible report suffices. A final finding is unnecessary. Record the
+earliest such time. The initial deadlines in sections 13 and 14 run from
+that time in elapsed hours or calendar days. An investigation by itself
+is no admission.
+
+13. Containment and notification
+
+When an Incident starts, immediately suspend the affected route, isolate
+affected material, revoke excluded access within Your authority and
+lawfully preserve necessary evidence. At all times, including before a
+report or inquiry, do not intentionally falsify or conceal relevant
+facts, obstruct a lawful inquiry or destroy, alter or suppress relevant
+evidence to frustrate verification or response.
+
+Within 24 hours notify affected Licensors or their designated contact
+privately of the known scope, timing, routes, containment and a means of
+follow-up. Use the project security contact or responsible maintainer if
+necessary. If no lawful channel is available, document attempts and send
+promptly when one becomes available. Within 72 hours provide a
+preliminary report and notify affected intermediaries and downstream
+handlers to stop, preserve evidence, investigate and relay the notice
+through each affected tier. Avoid further prohibited disclosure.
+
+14. Trace, remedy and verify
+
+Trace all affected branches as far as lawfully possible, including
+copies, mirrors, backups, caches, indexes, embeddings, training and
+evaluation sets, adaptations, checkpoints, weights, synthetic data,
+distilled models and further descendants. Send reports to the Licensors
+or contacts in section 13. Within 14 days report findings, evidence of
+lineage, unresolved routes, recipients, impacts and measures taken.
+Within 30 days provide a truthful disposition statement with available
+evidence of return, deletion, isolation or other action and remaining
+risk. If unresolved, update every 30 days and promptly on resolution.
+
+Within Your authority, stop the affected use, recover or remove
+unauthorized copies and prevent restoration from backups. Seek equivalent
+action and written confirmation from affected downstream handlers. If
+removal or separation is infeasible, isolate affected artifacts from
+further excluded use, explain the limits and document mitigation. Correct
+inaccurate reports promptly. A report of a false alarm may close the
+Incident with reasons and evidence. Supply proportionate supporting
+information on reasonable, incident-specific requests by the Licensor.
+
+Use secure channels and disclose only what is lawful and necessary.
+Respect data protection, privilege, confidentiality, preservation orders
+and mandatory deadlines. Use redaction and summaries where necessary. If
+law or objective impossibility prevents a step in sections 12–14,
+document why, perform available alternatives and complete the step
+promptly when possible. These duties confer no right to enter systems,
+demand unrelated records, collect unnecessary personal data or compel a
+third party.
+
+15. Breaches and termination
+
+(a) Ordinary attribution, notice, source delivery or other Base Rule
+failures unconnected to prohibited conduct follow the Base Rules alone,
+including their conditions, termination provisions and any cure rights.
+An innocent notice omission alone never triggers special termination.
+
+(b) Actual prohibited submission, provision of access or use under
+sections 6–8 immediately and automatically ends Your permissions for the
+affected Work, even if unintended or discovered only later.
+
+(c) Each of the following is an independent serious breach that ends Your
+permissions for the affected Work immediately and automatically, even if
+no transfer succeeds. This applies to deliberate evasion, knowing
+facilitation of prohibited conduct, and each intentional act of
+concealment, falsification, obstruction, destruction, alteration or
+suppression prohibited by section 13. A breach after termination remains
+independently actionable to the extent allowed by law.
+
+(d) For other failures under sections 9–14 outside (a)–(c), suspend the
+affected activity and correct the failure promptly. A material failure
+left uncorrected for 30 days after written notice from the affected
+Licensor terminates its grant. Timely correction preserves it. This
+period does not extend reporting deadlines or permit continued risky
+processing. Base Rule termination provisions do not accelerate
+termination for a failure governed solely by this paragraph.
+
+(e) No ordinary cure or automatic reinstatement applies to termination
+under (b)–(d) or section 16. Only the affected Licensor's express written
+reinstatement can restore its grant, and only when the recipient is
+outside section 3. A new download, mirror, account, proxy, transfer or
+reissue of the same material cannot restore it. Reinstatement cannot
+authorize an excluded use. A compliant downstream recipient keeps its
+independently valid rights subject to this License.
+
+16. Changes in control or eligibility
+
+If You become an Excluded Party, all affected permissions end immediately
+to the extent of that status. This event triggers sections 12–14 even
+without a new transfer. Before any foreseeable change, segregate affected
+copies, repositories, credentials, backups and processing routes to
+prevent excluded access. Revoke access at the change. A predecessor must
+not deliver material to an ineligible successor. Ceasing to be excluded
+does not itself restore the grant. Section 15(e) applies.
+
+17. Enforcement and survival
+
+The exclusions limit the grant. A licensee also promises to perform the
+applicable verification, response and downstream duties. Affected rights
+holders may seek the remedies available under applicable law, including
+orders to stop use, preserve evidence, obtain an accounting, recover
+damages or require lawful disposal. Base Rule limitations and mandatory
+protections apply. No damages amount is presumed.
+
+After termination, the limits on further use, accrued claims,
+restrictions on reacquisition and sections 12–14, 15(c), 15(e) and 16–18
+survive for prior handling and unresolved Incidents. Retain only what is
+lawful and necessary for those purposes. Necessary lawful preservation
+and secure disposal solely for response do not restore any use permission
+or authorize excluded processing. No reporting covenant is imposed merely
+by being refused a license.
+
+18. Independent rights and mandatory law
+
+This License affects only rights a Licensor can grant. It preserves
+earlier valid grants and ownership of independent contributions. It
+imposes no contractual duties on anyone who has not accepted this offer.
+Tracing an artifact does not establish copyright in it. A prohibited act
+remains a breach by the licensee even if its result is independently
+usable. Mandatory exceptions, lawful exhaustion, non-waivable research
+and other rights that cannot be restricted by agreement prevail. No duty
+requires an unlawful act. Enforce each provision to the lawful extent and
+sever any unenforceable remainder without enlarging the grant to excluded
+uses except as required by law.
+
+19. Fixed edition and notice
+
+Only this named X edition is offered. A later publication, change of
+steward, translation or proxy decision does not amend it. The English X
+provisions control their translations subject to mandatory law. A
+language rule in the Base Rules governs their own interpretation. Base
+examples and blanks are illustrative. The project's actual notice
+identifies its rights holders, scope, contact and any special
+designations. Preserve genuine third-party notices. No upstream
+endorsement is claimed. Eligible adopters may reproduce and distribute
+the complete X instrument verbatim for adoption, notice and reference
+subject to the exclusions. Any reproduced reference document retains its
+own copying terms.
+
+SCHEDULE A — ORDINARY GRANT AND CONDITIONS
+
+Each Licensor permits anyone obtaining a copy of the Work, free of
+charge, to deal in it without restriction within this grant, including
+use, copying, modification, merger, publication, distribution,
+sublicensing and sale of copies, and to permit those receiving it to do
+the same, subject to this License.
+
+Include the Work's copyright notice and this complete permission notice
+in all copies or substantial portions of the Work.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY IN CONTRACT, TORT OR
+OTHERWISE ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK, ITS USE OR
+OTHER DEALINGS IN IT.
+
+This custom license differs from MIT.
+Source SHA-256 (LF): b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+https://github.com/xiaLingLuo/NoCLAUDELicenses/blob/3d4e86c4fc8757b11fa65d7172726f645c66c429/original-licenses/MIT.txt

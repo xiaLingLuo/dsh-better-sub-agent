@@ -77,7 +77,7 @@ const created = listeners.find((entry) => entry.event === 'agent/created')
 created.handler({ agent })
 created.handler({ agent })
 console.log('tools registered: ' + registered.map((tool) => tool.name).join(', '))
-if (registered.length !== 3) throw new Error('expected 3 registrations, got ' + registered.length)
+if (registered.length !== 2) throw new Error('expected 2 registrations, got ' + registered.length)
 
 const byName = new Map(registered.map((tool) => [tool.name, tool]))
 
@@ -134,8 +134,6 @@ async function run() {
     { description: 'test', prompt: 'do it', tier: 'pro' }, exec,
   )
   console.log('fork result: ' + JSON.stringify(forkStart) + ' provider=' + starts[1].provider)
-  const listing = await byName.get('list_model_tiers').execute({}, exec)
-  console.log('tiers listing:\n' + listing)
   console.log('SMOKE OK')
 }
 

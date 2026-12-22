@@ -10,7 +10,7 @@
 用户为四个具名档位各绑定一个具体模型，代理只选择档位，不接触 provider 与 model id。
 
 - 作者：xiaLingLuo
-- 许可证：MIT
+- 许可证：MIT-NC-X-1.0
 - 测试版本：`@deepseek-ai/dsh` 0.2.2-rc.5（打包的 Desktop 构建）。更高版本可能移动 `UPSTREAM.md` 中列出的接缝。
 - 无需构建：Host 半侧是普通 ESM，Client 半侧是手写的 loader 模块
 
@@ -98,10 +98,6 @@ LLM 适配器负责。
 
 参数相同。子代理继承本会话已完成的轮次，`prompt` 只需说明新增内容。
 
-### `list_model_tiers`
-
-无参数。返回四个档位及其绑定路由，未设置则为 `not configured`。
-
 ### 未设置的档位
 
 调用未绑定模型的档位不会创建子代理，而是返回：
@@ -115,14 +111,16 @@ tier: "pro" is not configured.
 
 ## 实现方式
 
-1. **按 agent 接管。** 在 `agent/created` 时，插件把 `subagent`、`subagent_fork`、`list_model_tiers`
-   注册到该 agent 的作用域。作用域工具会遮蔽同名的全局工具，无需修改任何 preset；官方委派提示段会自动静默，
+1. **按 agent 接管。** 在 `agent/created` 时，插件把 `subagent` 与 `subagent_fork` 注册到该 agent
+   的作用域。作用域工具会遮蔽同名的全局工具，无需修改任何 preset；官方委派提示段会自动静默，
    因为它只在自身工具定义是当前可见定义时才输出文本。
 2. **系统提示引导。** 注入一段提示，说明四个档位，并要求按任务复杂度、影响面、出错代价与所需推理深度选择；
    同时警告两种偏差：为了"保险"默认 `max`，以及为了省钱默认 `cheap`。
 3. **设置实时生效。** 委派时读取当前绑定，因此设置变更作用于下一条委派，包括正在运行的会话。
 4. **不处理凭据。** 插件只把 `{ provider, model, reasoningEffort? }` 交给 subagent runtime，由常规 LLM 适配器
    解析路由。
+5. **不暴露路由。** 插件不注册任何会返回 provider / model id 的工具。工具结果里只出现档位名或子代理名；
+   官方的路由发现工具会按 agent 隐藏。
 
 ## 行为与限制
 
@@ -131,10 +129,11 @@ tier: "pro" is not configured.
 - 推理强度是带建议值的自由输入（`off`、`low`、`medium`、`high`、`max`）。若所选模型不支持该档位，会在路由
   预检阶段被拒绝并给出可读错误。
 - 给 fork 子代理更换路由可能使提供方无法复用继承的会话前缀；官方工具对同类情况有相同说明。
-- 官方的 `list_subagent_models` 会尽量按 agent 隐藏；若 agent 创建时该工具尚未注册，它会保持可见并继续报告
-  仅父路由的回退结果。
+- 任何工具输出都不会暴露 provider / model id：未设置提示只包含档位名，已启动的委派只返回子代理名，
+  插件也不注册列表工具。官方的 `list_subagent_models` 会尽量按 agent 隐藏；若 agent 创建时该工具尚未注册，
+  它可能保持可见并报告仅父路由的回退结果。
 - 上游提供方错误会原样暴露。模型已下架、额度不足或请求被拒时，完成通知中会带有提供方的原始信息；在判断是否为
-  插件缺陷之前，可先用 `list_model_tiers` 核对当前绑定。
+  插件缺陷之前，可在设置卡片中核对当前绑定。
 
 ## 兼容性与升级
 
@@ -153,7 +152,7 @@ DSH 升级可能移动本插件依赖的接缝：工具作用域、`agent/create
 | `docs/DETAIL.md`、`docs/DETAIL.zh.md` | 各语言的插件详情页 |
 | `tools/host-smoke.cjs` | Host 半侧的离线自检脚本 |
 | `UPSTREAM.md` | 本插件依赖的 Harness 接缝与升级清单 |
-| `LICENSE` | MIT |
+| `LICENSE` | MIT-NC-X-1.0 |
 
 ## 开发自检
 
@@ -166,13 +165,13 @@ ELECTRON_RUN_AS_NODE=1 "<harness executable>" tools/host-smoke.cjs "<dsh node_mo
 ```
 
 该脚本会用安装目录中的 schemastery 与工具注册表编译 `index.js`，以桩驱动 `agent/created`，并断言未设置提示、
-activation 入参、fork provider 与档位列表。它不覆盖真实的作用域遮蔽、客户端卡片与真实模型调用。
+activation 入参、fork provider 与工具注册数量。它不覆盖真实的作用域遮蔽、客户端卡片与真实模型调用。
 
 ## 验证范围
 
 开发期间已在 DSH 0.2.2-rc.5 上验证：
 
-- 按 agent 注册、未设置提示、activation 入参、fork provider 与档位列表（离线自检与真实会话）。
+- 按 agent 注册、未设置提示、activation 入参、fork provider 与工具注册数量（离线自检与真实会话）。
 - 路由：每个已配置档位的一次委派都到达绑定的 provider 与 model，以子会话请求头为准。
 - 设置值持久化到 profile 配置层，并能被 Host 读回。
 
@@ -185,5 +184,5 @@ activation 入参、fork provider 与档位列表。它不覆盖真实的作用�
 
 ## 许可证
 
-MIT，详见 [LICENSE](LICENSE)。
+MIT-NC-X-1.0，详见 [LICENSE](LICENSE)。
 

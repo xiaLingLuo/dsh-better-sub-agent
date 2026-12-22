@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Tier-based subagent delegation: bind one model to each tier and let the agent choose by task difficulty.",
   "author": "xiaLingLuo",
-  "license": "MIT",
+  "license": "LicenseRef-MIT-NC-X-1.0",
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",

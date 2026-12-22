@@ -292,36 +292,9 @@ function delegationTool(ctx, config, provider, toolName) {
 }
 
 /**
- * Read-only listing of the four tiers for the calling agent.
- * @param ctx - plugin context.
- * @param config - row config.
- * @returns the tool definition.
- */
-function tiersTool(ctx, config) {
-  return defineTool({
-    name: 'list_model_tiers',
-    description: 'Report the four subagent model tiers and the model the user bound to each one '
-      + '(or that it is not configured). Use before delegating when the binding decides the plan.',
-    parameters: {},
-    output: {
-      schema: { type: 'string' },
-      render: (_args, value) => [{ type: 'text', text: value }],
-    },
-    isConcurrencySafe: () => true,
-    async execute() {
-      const settings = readSettings(ctx, config)
-      return TIERS.map((tier) => {
-        const route = tierRoute(settings, tier)
-        if (route === undefined) return tier + ': not configured'
-        const effort = route.reasoningEffort === undefined ? '' : ' (reasoning: ' + route.reasoningEffort + ')'
-        return tier + ': ' + route.provider + '/' + route.model + effort
-      }).join('\n')
-    },
-  })
-}
-
-/**
  * Install the tier tools into one agent scope so they shadow the shipped tools.
+ * Only the two delegation tools are registered: nothing here lets the model read
+ * the provider/model routes behind a tier.
  * @param ctx - plugin context.
  * @param config - row config.
  * @param agent - the agent whose scope receives the tools.
@@ -334,7 +307,6 @@ function installForAgent(ctx, config, agent) {
     for (const { toolName, provider } of TOOLS) {
       disposers.push(agent.ctx.tools.register(delegationTool(ctx, config, provider, toolName)))
     }
-    disposers.push(agent.ctx.tools.register(tiersTool(ctx, config)))
   } catch (error) {
     ctx.logger.error('better-subagent: failed to install tier tools for an agent')
     ctx.logger.error(error)

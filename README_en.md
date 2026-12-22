@@ -12,7 +12,7 @@ A DeepSeek Harness plugin that replaces the shipped `subagent` and `subagent_for
 chooses a tier, never a provider or model id.
 
 - Author: xiaLingLuo
-- License: MIT
+- License: MIT-NC-X-1.0
 - Tested with: `@deepseek-ai/dsh` 0.2.2-rc.5 (packaged Desktop build). Later releases may move the seams listed in `UPSTREAM.md`.
 - No build step: the Host half is plain ESM, the Client half is a hand-written loader module
 
@@ -111,10 +111,6 @@ configuration layer. Initial state: all four tiers unset.
 Same parameters. The child inherits this conversation's completed turns; `prompt` should state only
 what is new.
 
-### `list_model_tiers`
-
-No parameters. Reports the four tiers and their bound routes, or `not configured`.
-
 ### Unset tiers
 
 A delegation to a tier without a bound model creates no child and returns:
@@ -128,10 +124,10 @@ The agent is instructed to report this to the user instead of retrying another t
 
 ## How it works
 
-1. **Per-agent takeover.** On `agent/created`, the plugin registers `subagent`, `subagent_fork`, and
-   `list_model_tiers` in that agent's scope. Scoped tools shadow the shipped global tools without
-   patching any preset. The shipped delegation guidance becomes empty on its own, because it only
-   emits text while its own tool definition is the visible one.
+1. **Per-agent takeover.** On `agent/created`, the plugin registers `subagent` and `subagent_fork`
+   in that agent's scope. Scoped tools shadow the shipped global tools without patching any preset.
+   The shipped delegation guidance becomes empty on its own, because it only emits text while its
+   own tool definition is the visible one.
 2. **System-prompt guidance.** A prompt section describes the four tiers and asks the agent to pick
    by task complexity, blast radius, cost of being wrong, and required reasoning depth. It warns
    against both failure modes: defaulting to `max` "to be safe" and defaulting to `cheap` to save
@@ -140,6 +136,9 @@ The agent is instructed to report this to the user instead of retrying another t
    applies to the next delegation, including sessions that are already running.
 4. **No credential handling.** The plugin hands `{ provider, model, reasoningEffort? }` to the
    subagent runtime, which resolves the route through the normal LLM adapter.
+5. **No route disclosure.** The plugin registers no tool that returns a provider or model id. Tool
+   results name only a tier or a child agent, and the shipped route-discovery tool is hidden per
+   agent.
 
 ## Behaviour and limitations
 
@@ -150,12 +149,13 @@ The agent is instructed to report this to the user instead of retrying another t
   readable error.
 - Changing a fork child's route can prevent the provider from reusing the inherited conversation
   prefix; the shipped tools document the same caveat.
-- The shipped `list_subagent_models` tool is hidden per agent on a best-effort basis. If it is not
-  registered yet when the agent is created, it remains visible and keeps reporting the parent-route
-  fallback.
+- No tool output reveals a provider or model id: the unset notice names only the tier, a started
+  delegation returns only the child name, and the plugin registers no listing tool. The shipped
+  `list_subagent_models` tool is denied per agent on a best-effort basis; if it is not registered
+  yet when the agent is created, it can remain visible and report the parent-route fallback.
 - Upstream provider errors are surfaced unchanged. A retired model, missing quota, or rejected
-  request appears in the completion notice as the provider reported it; verify the binding with
-  `list_model_tiers` before assuming a plugin defect.
+  request appears in the completion notice as the provider reported it; check the binding in the
+  settings card before assuming a plugin defect.
 
 ## Compatibility and upgrades
 
@@ -174,7 +174,7 @@ lists each seam and a regression checklist to run after an upgrade.
 | `docs/DETAIL.md`, `docs/DETAIL.zh.md` | Plugin detail page per language |
 | `tools/host-smoke.cjs` | Offline harness for the Host half |
 | `UPSTREAM.md` | Harness seams and the upgrade checklist |
-| `LICENSE` | MIT |
+| `LICENSE` | MIT-NC-X-1.0 |
 
 ## Development check
 
@@ -187,15 +187,15 @@ ELECTRON_RUN_AS_NODE=1 "<harness executable>" tools/host-smoke.cjs "<dsh node_mo
 ```
 
 The harness compiles `index.js` against the installation's schemastery and tool registry, drives
-`agent/created` with stubs, and asserts the unset notice, activation arguments, fork provider, and
-tier listing. It does not cover live tool shadowing, the client card, or real model calls.
+`agent/created` with stubs, and asserts the unset notice, activation arguments, and fork provider.
+It does not cover live tool shadowing, the client card, or real model calls.
 
 ## Verification scope
 
 Verified during development against DSH 0.2.2-rc.5:
 
-- Per-agent registration, unset notice, activation arguments, fork provider, and tier listing, via
-  the offline harness and live sessions.
+- Per-agent registration, unset notice, activation arguments, and fork provider, via the offline
+  harness and live sessions.
 - Routing: a delegation per configured tier reaches the bound provider and model, as recorded in the
   child session's request header.
 - Settings values persist to the profile configuration and are read back by the Host.
@@ -211,5 +211,5 @@ Tier values remain in the profile configuration and are reused if the plugin is 
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT-NC-X-1.0. See [LICENSE](LICENSE).
 

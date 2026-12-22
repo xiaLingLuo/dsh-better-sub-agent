@@ -1,4 +1,4 @@
-﻿# Upstream seams and the upgrade checklist
+# Upstream seams and the upgrade checklist
 
 This plugin deliberately depends on a small, documented set of Harness seams instead of patching
 or vendoring shipped packages. Tested against `@deepseek-ai/dsh 0.2.2-rc.5` (packaged Desktop
@@ -30,7 +30,8 @@ Run these after any DSH upgrade before trusting the plugin:
 3. `subagent(tier=<unset>)` returns the notice and creates no child.
 4. `subagent_fork(tier=<configured>)` inherits the conversation and uses the bound route.
 5. Changing a tier in the settings card changes the next delegation without restart.
-6. `list_model_tiers` output matches the card.
+6. No tool the plugin registers returns a provider or model id, and the shipped
+   `list_subagent_models` is absent from the agent's tool list.
 7. After `agent/disposed`, the scoped registrations are gone (no leak).
 8. Disabling the bundle restores the shipped `subagent` behavior.
 
